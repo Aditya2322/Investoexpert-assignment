@@ -1,0 +1,56 @@
+.tabs { display: flex; border: 0; }
+.tab {
+  display: flex; flex: 1; align-items: center; justify-content: center; gap: 10px;
+  height: 52px; cursor: pointer; font-size: 18px;
+  background: rgb(255 255 255 / 12%); backdrop-filter: blur(8px);
+  border: 1px solid rgb(255 255 255 / 14%); border-bottom: 0;
+}
+.tab:first-of-type { border-top-left-radius: 8px; }
+.tab:last-of-type { border-top-right-radius: 8px; }
+.tab:has(input:checked) { background: rgb(255 255 255 / 48%); }
+.tab:has(input:focus-visible) { outline: 3px solid var(--brand); outline-offset: -3px; }
+
+.card { display: grid; gap: 16px; padding: 20px; background: #fff; color: var(--ink); border-radius: 0 0 8px 8px; }
+.type, .where { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+.label { color: var(--muted); font-size: 16px; }
+.selectWrap, .inputWrap { display: flex; align-items: center; gap: 12px; }
+.selectWrap { position: relative; font-size: 18px; font-weight: 500; }
+.selectWrap select { appearance: none; border: 0; background: transparent; padding-right: 36px; width: 100%; cursor: pointer; }
+.selectWrap svg { position: absolute; right: 4px; pointer-events: none; }
+.inputWrap { font-size: 20px; }
+.inputWrap svg { flex: none; }
+.inputWrap input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 16px; text-overflow: ellipsis; }
+.submit { height: 56px; border: 0; border-radius: 8px; background: var(--brand); color: #fff; font-size: 16px; font-weight: 500; cursor: pointer; }
+.submit:hover { filter: brightness(0.92); }
+
+@media (min-width: 700px) {
+  .tabs { max-width: 496px; }
+  .card { grid-template-columns: 180px minmax(0, 1fr); align-items: center; border-top-right-radius: 8px; }
+  .where { border-left: 1px solid #ddd; padding-left: 16px; }
+  .submit { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1100px) {
+  .tabs { --u: min(100vw / 1440, 1px); width: calc(496 * var(--u)); max-width: none; }
+  .tab { height: calc(68 * var(--u)); font-size: calc(24 * var(--u)); }
+  .tab:nth-of-type(1) { flex: 157; }
+  .tab:nth-of-type(2) { flex: 167; }
+  .tab:nth-of-type(3) { flex: 171; }
+  .card {
+    --u: min(100vw / 1440, 1px);
+    grid-template-columns: calc(242 * var(--u)) calc(517 * var(--u)) calc(264 * var(--u));
+    gap: 0; height: calc(160 * var(--u));
+    padding: 0 calc(29 * var(--u)) 0 calc(61 * var(--u));
+  }
+  .type, .where { gap: calc(8 * var(--u)); }
+  .where { border: 0; padding: 0 calc(33 * var(--u)) 0 calc(50 * var(--u)); position: relative; }
+  .where::before, .where::after { content: ""; position: absolute; top: calc(18 * var(--u)); height: calc(40 * var(--u)); border-left: 1px solid #ddd; }
+  .where::before { left: 0; }
+  .where::after { right: calc(1 * var(--u)); }
+  .label { font-size: calc(22 * var(--u)); line-height: calc(32 * var(--u)); }
+  .selectWrap { font-size: calc(24 * var(--u)); width: calc(200 * var(--u)); }
+  .inputWrap { font-size: calc(24 * var(--u)); gap: calc(14 * var(--u)); height: calc(36 * var(--u)); }
+  .inputWrap input { font-size: max(11px, calc(12 * var(--u))); }
+  .inputWrap svg:last-child { font-size: calc(18 * var(--u)); color: var(--muted); }
+  .submit { grid-column: auto; height: calc(76 * var(--u)); padding: 0; font-size: calc(20 * var(--u)); }
+}
