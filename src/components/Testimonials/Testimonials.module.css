@@ -1,0 +1,26 @@
+.section { background: #0b1110; color: #fff; }
+.layout { display: grid; gap: 32px; align-items: center; }
+.intro > p:first-child { font-size: 17px; }
+.intro h2 { max-width: 230px; font-size: 32px; font-weight: 400; line-height: 1.4; margin-block: 4px 24px; }
+.intro h2 + p { max-width: 240px; font-size: 13px; line-height: 1.6; }
+.intro a { display: inline-flex; align-items: center; gap: 14px; margin-top: 24px; font-size: 14px; }
+.intro a span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #333; }
+.feature { border: 1px solid #777; border-radius: 8px; overflow: hidden; }
+.video { position: relative; aspect-ratio: 526 / 251; }
+.video img { object-fit: cover; }
+.play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 68px; height: 68px; border: 2px solid rgb(255 255 255 / 60%); border-radius: 50%; background: rgb(255 255 255 / 20%); font-size: 30px; }
+.feature figcaption { min-height: 118px; padding: 12px 34px; font-size: 12px; line-height: 1.55; }
+.feature figcaption p { margin-top: 8px; }
+.dots { display: flex; justify-content: center; margin-top: 4px; }
+.dots button { width: 20px; height: 24px; border: 0; background: radial-gradient(circle, #ddd 4px, transparent 5px); cursor: pointer; }
+.dots button[aria-current="true"] { background: radial-gradient(circle, var(--brand) 4px, transparent 5px); }
+.list { display: grid; gap: 15px; list-style: none; }
+.list button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 0; border: 1px solid #333; border-radius: 4px; background: transparent; text-align: left; cursor: pointer; overflow: hidden; }
+.list button[aria-pressed="true"] { border-color: var(--brand); }
+.thumb { position: relative; flex: none; }
+.thumb img { display: block; }
+.thumb svg { position: absolute; right: 6px; bottom: 6px; font-size: 24px; }
+.list strong { display: block; font-size: 14px; }
+.list small { display: block; font-size: 11px; margin-top: 6px; }
+.list em { font-style: normal; color: var(--brand); }
+@media (min-width: 1100px) { .layout { grid-template-columns: minmax(0, 244fr) minmax(0, 528fr) minmax(0, 282fr); } }
