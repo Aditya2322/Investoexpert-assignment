@@ -1,0 +1,10 @@
+.section { background: #f4f2f1; }
+.layout { display: grid; gap: 32px; }
+.more { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 12px; font-weight: 500; }
+.more svg { color: var(--brand); font-size: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 19px; list-style: none; }
+.grid li { padding: 18px; }
+.grid span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; font-size: 24px; }
+.grid h3 { font-size: 13px; font-weight: 600; margin-block: 14px 8px; }
+.grid p { font-size: 12px; line-height: 1.55; color: #444; }
+@media (min-width: 1100px) { .layout { grid-template-columns: 315px 1fr; } .grid { grid-template-columns: repeat(4, 1fr); } }
