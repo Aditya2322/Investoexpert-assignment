@@ -1,0 +1,7 @@
+.wrap { position: relative; min-width: 0; }
+.track { display: grid; grid-auto-flow: column; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; gap: 24px; padding: 4px 4px 18px; }
+.track > * { scroll-snap-align: start; }
+.arrow { position: absolute; z-index: 1; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--brand); color: #fff; font-size: 20px; cursor: pointer; }
+.prev { left: -14px; }
+.next { right: -14px; }
+@media (min-width: 1280px) { .prev { left: -52px; } .next { right: -62px; } }
