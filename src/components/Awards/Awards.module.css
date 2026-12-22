@@ -1,0 +1,4 @@
+.section { background: #eff4f6; padding-bottom: 32px; }
+.grid { display: grid; gap: 38px 36px; margin-top: 20px; }
+.all { display: flex; margin-top: 38px; }
+@media (min-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
